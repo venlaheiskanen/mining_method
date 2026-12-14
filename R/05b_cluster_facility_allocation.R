@@ -15,7 +15,7 @@
 #   data/processed/concrete_clusters.gpkg
 #   data/processed/wood_cluster_ids.tif
 #   data/processed/concrete_cluster_ids.tif
-#   data/processed/existing_facilities_joensuu.gpkg (optional map only)
+#   data/raw/analysis_inputs/existing_facilities_joensuu.gpkg (optional map only)
 #
 # Outputs:
 #   data/processed/wood_facility_allocation.csv
@@ -288,7 +288,7 @@ if (show_map) {
       )
     )
   
-  facilities <- st_read("data/processed/existing_facilities_joensuu.gpkg") |>
+  facilities <- st_read("data/raw/analysis_inputs/existing_facilities_joensuu.gpkg") |>
     st_transform(3067) |>
     filter(Name %in% buildings_map$company_wood)
   

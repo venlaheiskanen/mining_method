@@ -47,7 +47,7 @@ concrete_cluster_thresholds <- c(
 )
 
 # Optional interactive maps; disabled for routine source() runs.
-show_maps <- FALSE
+show_maps <- TRUE
 
 
 # ==============================================================================

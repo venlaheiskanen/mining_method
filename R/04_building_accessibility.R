@@ -11,7 +11,7 @@
 #
 # Inputs:
 #   data/processed/buildings_material_stock_joensuu.gpkg
-#   data/processed/existing_facilities_joensuu.gpkg
+#   data/raw/analysis_inputs/existing_facilities_joensuu.gpkg
 #   data/processed/network_graph.rds
 #   data/processed/network_vertices.rds
 #
@@ -32,7 +32,7 @@ library(dplyr)
 # ==============================================================================
 
 buil_sf <- st_read("data/processed/buildings_material_stock_joensuu.gpkg")
-yri_sf <- st_read("data/processed/existing_facilities_joensuu.gpkg")
+yri_sf <- st_read("data/raw/analysis_inputs/existing_facilities_joensuu.gpkg")
 graph_main <- readRDS("data/processed/network_graph.rds")
 vertices <- readRDS("data/processed/network_vertices.rds")
 

@@ -5,7 +5,7 @@
 # analysis using the dodgr heavy goods vehicle (HGV) weighting profile.
 #
 # Input:
-#   data/processed/OSM_roads_joensuu_small.gpkg
+#   data/raw/analysis_inputs/OSM_roads_joensuu_small.gpkg
 #   Road geometries and OSM road classes (fclass).
 #
 # Outputs:
@@ -26,7 +26,7 @@ library(dodgr)
 # ==============================================================================
 
 # Local OpenStreetMap extract (Geofabrik).
-roads <- st_read("data/processed/OSM_roads_joensuu_small.gpkg")
+roads <- st_read("data/raw/analysis_inputs/OSM_roads_joensuu_small.gpkg")
 stopifnot("fclass" %in% names(roads))
 
 # Convert road geometries to WGS 84 LINESTRING features.

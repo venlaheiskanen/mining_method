@@ -11,7 +11,7 @@
 # Resources, Conservation and Recycling, 198, 107142.
 #
 # Input:
-#   data/processed/ryhti_buildings_joensuu.gpkg
+#   data/raw/analysis_inputs/ryhti_buildings_joensuu.gpkg
 #   Building-level spatial dataset containing completion date, gross floor area,
 #   demolition information, and building geometry.
 #
@@ -30,7 +30,7 @@ library(dplyr)
 # ==============================================================================
 
 # Joensuu building stock dataset (RYHTI)
-buil_sf <- st_read("data/processed/ryhti_buildings_joensuu.gpkg")
+buil_sf <- st_read("data/raw/analysis_inputs/ryhti_buildings_joensuu.gpkg")
 
 # ==============================================================================
 # 2. Filter and clean building data
