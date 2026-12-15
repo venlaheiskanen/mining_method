@@ -31,7 +31,7 @@ wood_cluster_thresholds <- c(significant = 500, medium = 2000, high = 5000)
 concrete_cluster_thresholds <- c(significant = 5000, medium = 20000, high = 50000)
 
 show_maps <- FALSE
-save_tables <- FALSE
+save_tables <- TRUE
 
 # ==============================================================================
 # 2. Sensitivity scenarios
