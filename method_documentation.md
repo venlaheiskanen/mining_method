@@ -4,7 +4,7 @@
 **Case study:** Joensuu, Finland  
 **Scripts:** `R/02_grid_clusters.R`, `R/02b_cluster_sensitivity.R`  
 **Status:** Provisional parameter choice; numerical sensitivity assessed, final map comparison pending  
-**Code checked:** 2026-11-05 (`main`, commit `a7a5720`)
+**Latest test run:** 2026-12-15
 
 ## 1. Purpose and method
 
@@ -31,6 +31,8 @@ The material thresholds are **exploratory descriptive categories**, not validate
 ## 2. Sensitivity analysis
 
 Script `02b_cluster_sensitivity.R` evaluates **18 scenarios** covering grid size, moving-window width, seed and growth thresholds, connectivity, grid origin and selected combinations. It compares accepted-cluster count, area, stock, density, shape and spatial overlap. The **Jaccard index** measures overlap of the *combined accepted-cluster areas* with the baseline (1 = identical); it does not evaluate one-to-one cluster correspondence. Overlap is approximated using a 25 m comparison grid.
+
+The scenarios `grid_50m` and `grid_50m_focal_3_growth_085` use identical parameter settings. This should be taken into account when interpreting the number of distinct parameter combinations.
 
 ### Baseline and main alternative
 
@@ -76,6 +78,12 @@ This remains a **provisional, pragmatic choice** because it supports city-scale 
 
 ## 5. Reproducibility and evidence
 
-Run `02b_cluster_sensitivity.R` from the `R/` directory. By default results remain in memory; **set `save_tables <- TRUE` within the script before running it** to export the seven CSV result tables to `R/data/processed/cluster_sensitivity/`. The underlying analysis data and outputs should be stored in an organisation-approved location; add only approved documentation and figures to the public repository. Record the data version, Git commit, R/package versions and the location of the archived results.
+Run 02b_cluster_sensitivity.R from the R/ directory. By default, save_tables <- TRUE exports seven CSV result tables to R/data/processed/cluster_sensitivity/. Interactive maps are disabled by default.
 
-**Evidence:** Joensuu 02b outputs previously reviewed on 4 November 2026; Pielisjoki preliminary map observations reviewed on 3 November 2026. The code was cross-checked on 5 November 2026; numerical results were **not independently re-run** during this documentation review.
+The sensitivity analysis was successfully rerun on 15 December 2026. The baseline results were consistent with the outputs of 02_grid_clusters.R, including the number of accepted clusters and their material stock totals.
+
+The sensitivity assessment does not establish an optimal parameter configuration. Further spatial interpretation and evaluation against practical use cases remain necessary.
+
+The underlying analysis data and outputs should be stored in an organisation-approved location. Record the data version, Git commit and R/package versions when producing new analytical results.
+
+Evidence: Previous numerical results reviewed on 4 November 2026; preliminary Pielisjoki map observations reviewed on 3 November 2026; latest numerical test run completed on 15 December 2026.

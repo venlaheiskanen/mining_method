@@ -97,7 +97,7 @@ The numerical ordering reflects the principal analytical workflow. The sensitivi
 
 ### Running the Joensuu workflow
 
-1. Install R and the packages used by the scripts, including `sf`, `terra`, `dplyr`, `tidyr`, `dodgr`, `ggplot2` and `mapview`.
+1. Install R and the required packages: `sf`, `terra`, `dplyr`, `tidyr`, and `dodgr`. The packages `ggplot2` and `mapview` are only needed for optional plots and interactive maps. Visualisations are disabled by default.
 2. Prepare the required local datasets described in the [Input data](#input-data) section. **Input datasets are not distributed in this public repository.**
 3. Set the working directory to the repository's `R/` folder. The scripts currently use paths relative to this directory.
 4. Run the core workflow in order:
@@ -118,7 +118,9 @@ The numerical ordering reflects the principal analytical workflow. The sensitivi
    source("06a_static_cluster_timeline.R")
    ```
 
-The workflow is under active development. A fully reproducible release, including recorded R package versions, automated execution checks and more general configuration of city-specific inputs, has not yet been completed.
+All nine analytical scripts were successfully run in sequence using the Joensuu input datasets on 15 December 2026. The generated outputs were checked for internal consistency, including material balances, spatial geometries and consistency between analytical stages.
+
+These checks demonstrate technical functionality and internal consistency, not scientific validity. The workflow remains under development, and its transferability to other cities has not yet been established.
 
 ## Input data
 
@@ -214,10 +216,13 @@ mining_method/
 │       ├── cluster_functions.R
 │       └── cluster_metrics.R
 ├── README.md
+├── method_documentation.md
 └── .gitignore
 ```
 
 ## Development and evaluation priorities
+
+The current workflow is a development-stage implementation. In particular, scripts `05b`, `06` and `06a` represent preliminary methodological experiments that have not yet been critically evaluated in sufficient depth. Their analytical approaches should be reconsidered in relation to the intended use cases, municipal needs and methodologies developed by the project partners. They may require substantial revision or replacement rather than further development in their current form.
 
 The ongoing work includes:
 
